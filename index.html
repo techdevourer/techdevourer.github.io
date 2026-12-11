@@ -2,19 +2,174 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>neonwhale</title>
-  <script type="module" src="https://unpkg.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>techdevourer - Firmware Flasher</title>
+  <script type="module" src="https://unpkg.com"/esp-web-tools@10/dist/web/install-button.js?module></script>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px; color: #202124; }
-    header { border-bottom: 1px solid #e0e0e0; padding-bottom: 16px; margin-bottom: 32px; font-size: 20px; }
-    h1 { font-weight: 400; font-size: 28px; margin-bottom: 10px; }
-    p { color: #5f6368; margin-bottom: 24px; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #202124;
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      text-decoration: none;
+    }
+    .status-badge {
+      font-size: 13px;
+      color: #137333;
+      background-color: #e6f4ea;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 400;
+      margin: 0 0 8px 0;
+    }
+    .subtitle {
+      color: #5f6368;
+      font-size: 15px;
+      margin: 0 0 36px 0;
+    }
+    .split-layout {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .left-column {
+      flex: 1.2;
+      min-width: 300px;
+    }
+    .right-column {
+      flex: 1;
+      min-width: 280px;
+    }
+    .section-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5f6368;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .diagram-box {
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background-color: #f8f9fa;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .diagram-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .btn-download {
+      display: inline-block;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a73e8;
+      background-color: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-download:hover {
+      background-color: #f1f3f4;
+    }
+    esp-web-install-button {
+      --esp-tools-button-color: #1a73e8;
+      --esp-tools-button-text-color: #ffffff;
+      --esp-tools-button-border-radius: 4px;
+    }
+    .supported-info {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #5f6368;
+    }
+    .live-log {
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #3c4043;
+    }
   </style>
 </head>
 <body>
-  <header>neonwhale</header>
-  <h1>Web Firmware Flasher</h1>
-  <p>Connect your ESP board via USB and click Connect below.</p>
-  <esp-web-install-button manifest="./manifest.json"></esp-web-install-button>
+
+  <header>
+    <a href="#" class="site-title">techdevourer</a>
+    <span class="status-badge" id="browser-status">Checking browser...</span>
+  </header>
+
+  <main>
+    <h1>Web Firmware Flasher</h1>
+    <p class="subtitle">Connect your board via USB and click Connect to upload the firmware.</p>
+
+    <div class="split-layout">
+      <div class="left-column">
+        <span class="section-label">Circuit Diagram</span>
+        <div class="diagram-box">
+          <img src="./circuit.png" alt="Circuit Diagram" onerror="this.alt='Place circuit.png in your folder to display the diagram here.'">
+        </div>
+        <a href="./circuit.png" download="techdevourer-circuit-diagram.png" class="btn-download">
+          Download Circuit Diagram
+        </a>
+      </div>
+
+      <div class="right-column">
+        <span class="section-label">Connect &amp; Upload</span>
+        <esp-web-install-button manifest="./manifest.json"></esp-web-install-button>
+
+        <p class="supported-info">
+          <strong>Supported Board:</strong> ESP32 DevKit (Connect via USB and click Connect to upload).
+        </p>
+
+        <div class="live-log" id="live-status">
+          [System Ready] techdevourer flasher active.<br>
+          Plug in your USB cable and click Connect.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const badge = document.getElementById('browser-status');
+    const logBox = document.getElementById('live-status');
+    if ('serial' in navigator) {
+      badge.textContent = 'Web Serial Ready';
+    } else {
+      badge.textContent = 'Use Chrome / Edge';
+      badge.style.backgroundColor = '#fce8e6';
+      badge.style.color = '#c5221f';
+      logBox.innerHTML = '[Browser Warning] Please open this page in desktop Chrome or Edge.';
+    }
+  </script>
+
 </body>
 </html>
