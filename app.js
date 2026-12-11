@@ -1,5 +1,17 @@
 const projects = [
   {
+    title: 'Dark Fan Ultra — ESP32-S3 Dual PWM & RPM Controller',
+    images: ['./circuit3.png', './circuit4.png', './circuit5.png'],
+    manifest: './manifest-darkfanultra.json',
+    note: 'Only ESP32-S3 supported',
+    steps: [
+      'Connect your ESP32-S3 N16R8 board via data USB cable and click Connect to flash firmware directly.',
+      'Wiring & Hardware: Utilizes a 1.3" SH1106 I2C OLED display (SDA: GPIO 17, SCL: GPIO 18), an onboard NeoPixel on GPIO 48, a DS18B20 temperature probe on GPIO 11 (with a 4.7kΩ–10kΩ pull-up resistor to 3.3V), and a passive piezo buzzer on GPIO 10.',
+      'Controls & Fans: Two B50K potentiometers on GPIO 1 and GPIO 2, plus five push buttons to GND: MANUAL (GPIO 12), AUTO (GPIO 13), TEMP LOCK (GPIO 14), DOWN (GPIO 42), and UP (GPIO 21). Dual 4-pin Delta fans are driven by 25 kHz PWM outputs on GPIO 4 and GPIO 5, with hardware PCNT tachometer inputs on GPIO 38 and GPIO 47 (20kΩ pull-up to 3.3V).',
+      'Required Parts: ESP32-S3 N16R8 board, 1.3" SH1106 I2C OLED, DS18B20 probe, passive piezo buzzer, two B50K potentiometers, five tactile buttons, one 10kΩ resistor, two 20kΩ resistors (or four 10kΩ resistors), a 5V buck converter module, and a 12V DC power supply and put circuit away from high magnetic fields.'
+    ]
+  },
+  {
     title: 'Dark Fan Pro — Dual PWM Controller',
     images: ['./circuit.png', './circuit2.png'],
     manifest: './manifest-darkfanpro.json',
