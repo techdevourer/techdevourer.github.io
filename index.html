@@ -34,8 +34,9 @@
     @keyframes flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
     .brand img {
-      width: 46px; height: 46px; object-fit: contain; background: transparent;
-      filter: drop-shadow(0 0 10px rgba(239, 35, 60, 0.65));
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--crimson);
+      box-shadow: 0 0 12px rgba(239, 35, 60, 0.65);
     }
     .brand-title { font-size: 21px; font-weight: 700; display: block; line-height: 1.1; }
     .brand-sub { font-size: 11px; color: var(--crimson); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
