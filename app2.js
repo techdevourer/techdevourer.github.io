@@ -1,0 +1,96 @@
+const projects = [
+  {
+    title: 'Dark Fan Ultra — ESP32-S3 Dual PWM & RPM Controller',
+    images: ['./circuit3.png', './circuit4.png', './circuit5.png'],
+    manifest: './manifest-darkfanultra.json',
+    note: 'Only ESP32-S3 supported',
+    steps: [
+      'Connect your ESP32-S3 N16R8 board via data USB cable and click Connect to flash firmware directly.',
+      'Wiring & Hardware: Utilizes a 1.3" SH1106 I2C OLED display (SDA: GPIO 17, SCL: GPIO 18), an onboard NeoPixel on GPIO 48, a DS18B20 temperature probe on GPIO 11 (with a 4.7kΩ–10kΩ pull-up resistor to 3.3V), and a passive piezo buzzer on GPIO 10.',
+      'Controls & Fans: Two B50K potentiometers on GPIO 1 and GPIO 2, plus five push buttons to GND: MANUAL (GPIO 12), AUTO (GPIO 13), TEMP LOCK (GPIO 14), DOWN (GPIO 42), and UP (GPIO 21). Dual 4-pin Delta fans are driven by 25 kHz PWM outputs on GPIO 4 and GPIO 5, with hardware PCNT tachometer inputs on GPIO 38 and GPIO 47 (20kΩ pull-up to 3.3V).',
+      'Required Parts: ESP32-S3 N16R8 board, 1.3" SH1106 I2C OLED, DS18B20 probe, passive piezo buzzer, two B50K potentiometers, five tactile buttons, one 10kΩ resistor, two 20kΩ resistors (or four 10kΩ resistors), a 5V buck converter module, and a 12V DC power supply and put circuit away from high magnetic fields.'
+    ]
+  },
+
+const container = document.getElementById('projects-container');
+
+projects.forEach((proj) => {
+  let slideIdx = 0;
+  const block = document.createElement('section');
+  block.className = 'project-block';
+
+  const stepsHtml = proj.steps.map(step => `<li>${step}</li>`).join('');
+  const arrowsHtml = proj.images.length > 1
+    ? `<button class="arrow prev">❮</button><button class="arrow next">❯</button>`
+    : '';
+
+  block.innerHTML = `
+    <h2 class="project-title">${proj.title}</h2>
+    <div class="carousel">
+      ${arrowsHtml}
+      <img src="${proj.images[0]}" alt="${proj.title}">
+    </div>
+    <div class="dots"></div>
+    <div class="btn-row">
+      <esp-web-install-button manifest="${proj.manifest}"></esp-web-install-button>
+      <a href="${proj.images[0]}" download class="btn-dl">Download Image</a>
+    </div>
+    <p class="support-note">${proj.note}</p>
+    <div class="desc-box">
+      <ul>${stepsHtml}</ul>
+    </div>
+  `;
+
+  container.appendChild(block);
+
+  const imgEl = block.querySelector('.carousel img');
+  const dlEl = block.querySelector('.btn-dl');
+  const dotsEl = block.querySelector('.dots');
+
+  function updateBlockSlide() {
+    imgEl.src = proj.images[slideIdx];
+    dlEl.href = proj.images[slideIdx];
+    dotsEl.innerHTML = '';
+    if (proj.images.length > 1) {
+      proj.images.forEach((_, i) => {
+        const d = document.createElement('span');
+        if (i === slideIdx) d.classList.add('active');
+        d.onclick = () => { slideIdx = i; updateBlockSlide(); };
+        dotsEl.appendChild(d);
+      });
+    }
+  }
+
+  if (proj.images.length > 1) {
+    block.querySelector('.prev').onclick = () => {
+      slideIdx = (slideIdx - 1 + proj.images.length) % proj.images.length;
+      updateBlockSlide();
+    };
+    block.querySelector('.next').onclick = () => {
+      slideIdx = (slideIdx + 1) % proj.images.length;
+      updateBlockSlide();
+    };
+  }
+  updateBlockSlide();
+});
+
+const s = document.createElement('script');
+s.type = 'module';
+s.src = 'https://unpkg.com' + '/esp-web-tools@10/dist/web/install-button.js?module';
+document.head.appendChild(s);
+
+const liveText = document.getElementById('live-text');
+const dot = document.getElementById('dot');
+
+if ('serial' in navigator) {
+  navigator.serial.addEventListener('connect', () => {
+    dot.style.background = '#10b981';
+    liveText.textContent = 'LIVE // USB CONNECTED';
+  });
+  navigator.serial.addEventListener('disconnect', () => {
+    dot.style.background = '#f59e0b';
+    liveText.textContent = 'LIVE // USB DISCONNECTED';
+  });
+} else {
+  liveText.textContent = 'USE CHROME OR EDGE';
+}
