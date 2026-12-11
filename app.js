@@ -6,11 +6,9 @@ const projects = [
     note: 'Only ESP32 supported',
     steps: [
       'Connect your ESP32 board via data USB cable.',
-      'Wire OLED (D21/D22), DS18B20 (D4 + 10k pull-up), and PWM fans (D25/D27).',
+      'Note that this firmware is for 25khz inverted pwm dual rotor server fans. Wire OLED (D21/D22), DS18B20 (D4 + 10k pull-up), and PWM fans (D25/D27).',
       'Click Connect to flash firmware directly.'
-    ],
-    guideUrl: '#',
-    guideText: 'Watch Setup Video'
+    ]
   }
 ];
 
@@ -40,7 +38,6 @@ projects.forEach((proj) => {
     <p class="support-note">${proj.note}</p>
     <div class="desc-box">
       <ul>${stepsHtml}</ul>
-      <a href="${proj.guideUrl}" target="_blank">${proj.guideText} &rarr;</a>
     </div>
   `;
 
