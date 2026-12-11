@@ -11,6 +11,17 @@ const projects = [
       'Required Parts: ESP32-S3 N16R8 board, 1.3" SH1106 I2C OLED, DS18B20 probe, passive piezo buzzer, two B50K potentiometers, five tactile buttons, one 10kΩ resistor, two 20kΩ resistors (or four 10kΩ resistors), a 5V buck converter module, and a 12V DC power supply and put circuit away from high magnetic fields.'
     ]
   },
+  {
+    title: 'Dark Fan Pro — Dual PWM Controller',
+    images: ['./circuit.png', './circuit2.png'],
+    manifest: './manifest-darkfanpro.json',
+    note: 'Only ESP32 supported',
+    steps: [
+      'Connect your ESP32 board via data USB cable and click Connect to flash firmware directly.',
+      'Designed for 25kHz inverted PWM dual-rotor server fans. Wire OLED (D21/D22), DS18B20 (D4 + 10k pull-up), and PWM fans (D25/D27).'
+    ]
+  }
+];
 
 const container = document.getElementById('projects-container');
 
