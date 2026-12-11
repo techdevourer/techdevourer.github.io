@@ -21,7 +21,7 @@ projects.forEach((proj) => {
 
   const stepsHtml = proj.steps.map(step => `<li>${step}</li>`).join('');
   const arrowsHtml = proj.images.length > 1
-    ? `<button class="arrow prev">&#10094;</button><button class="arrow next">&#10095;</button>`
+    ? `<button class="arrow prev">❮</button><button class="arrow next">❯</button>`
     : '';
 
   block.innerHTML = `
