@@ -19,7 +19,7 @@ const projects = [
     steps: [
       'Connect your ESP32 board via data USB cable, Click Connect to flash firmware directly.',
       'Note that this firmware is for 25khz inverted pwm dual rotor server fans. Wire OLED (D21/D22), DS18B20 (D4 + 10k pull-up), and PWM fans (D25/D27).',
-      'Hardware needed is esp32 30 pins, two b50k, 0.96 inch oled, 3 push buttons, header pins, buck converter and one 10k ohms resistor connect it between 3.3v and gpio4 pin and put circuit away from high electro magnetic feilds.'
+      'Hardware needed is esp32 30 pins, two b50k, 0.96 inch oled, 3 push buttons, header pins, buck converter and one 10k ohms resistor connect it between 3.3v and gpio4 pin and put circuit away from high electro magnetic fields.'
     ]
   }
 ];
