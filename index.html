@@ -24,7 +24,7 @@
       overflow-x: hidden;
     }
 
-    /* Background Cursor-Tracking Eyes */
+    /* Background Cursor-Tracking Fiery Single Eyes */
     #bg-eyes {
       position: fixed;
       inset: 0;
@@ -32,35 +32,38 @@
       pointer-events: none;
       overflow: hidden;
     }
-    .eye-pair {
+    .single-eye {
       position: absolute;
-      display: flex;
-      gap: 7px;
-      opacity: 0.55;
-    }
-    .eye {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #0d1018;
-      border: 1.5px solid var(--eye-color);
-      box-shadow: 0 0 10px var(--eye-color);
+      width: 34px;
+      height: 19px;
+      border-radius: 50% / 50%;
+      background: radial-gradient(ellipse at center, #fff7aa 0%, var(--eye-color) 55%, #3a0400 100%);
+      box-shadow: 0 0 14px var(--eye-color), inset 0 0 6px #1a0200;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: eyeBlink 5s infinite;
+      opacity: 0.72;
+      overflow: hidden;
+      animation: eyeBlink 5.5s infinite;
     }
-    .pupil {
-      width: 7px;
-      height: 7px;
+    .single-eye::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 5px #000000;
+    }
+    .slit-pupil {
+      width: 4.5px;
+      height: 15px;
       border-radius: 50%;
-      background: var(--eye-color);
-      box-shadow: 0 0 6px var(--eye-color);
+      background: #040406;
+      box-shadow: 0 0 4px #000000;
       transition: transform 0.06s ease-out;
     }
     @keyframes eyeBlink {
-      0%, 95%, 100% { transform: scaleY(1); }
-      97.5% { transform: scaleY(0.1); }
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.08); }
     }
 
     header {
@@ -187,6 +190,7 @@
 
   <main id="projects-container"></main>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
+

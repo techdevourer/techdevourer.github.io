@@ -86,38 +86,36 @@ projects.forEach((proj) => {
   updateBlockSlide();
 });
 
-// Spawn Small Colorful Cursor-Tracking Eyes in Background
+// Spawn Single Fiery Slit Eyes in Background
 const eyesLayer = document.getElementById('bg-eyes');
-const eyeColors = ['#ef233c', '#00f5d4', '#a855f7', '#3b82f6', '#10b981', '#f59e0b'];
-const eyeSpots = [, [88, 18], [8, 36], [91, 40], [3, 60], [87, 63], [10, 82], [90, 85],
+const eyeColors = ['#ff6b00', '#ef233c', '#ffaa00', '#00f5d4', '#a855f7', '#ff2a4b'];
+const eyeSpots = [, [88, 18], [8, 36], [91, 40], [4, 60], [87, 63], [10, 82], [90, 85],
 , [78, 28], [18, 52], [80, 55], [22, 75], [76, 78]
 ];
 
 eyeSpots.forEach(([xPct, yPct], idx) => {
   const color = eyeColors[idx % eyeColors.length];
-  const pair = document.createElement('div');
-  pair.className = 'eye-pair';
-  pair.style.left = xPct + '%';
-  pair.style.top = yPct + '%';
-  pair.style.setProperty('--eye-color', color);
-  const delay = (idx * 0.7) % 5;
-  pair.innerHTML = `
-    <div class="eye" style="animation-delay:${delay}s"><div class="pupil"></div></div>
-    <div class="eye" style="animation-delay:${delay}s"><div class="pupil"></div></div>
-  `;
-  eyesLayer.appendChild(pair);
+  const eye = document.createElement('div');
+  eye.className = 'single-eye';
+  eye.style.left = xPct + '%';
+  eye.style.top = yPct + '%';
+  eye.style.setProperty('--eye-color', color);
+  eye.style.animationDelay = ((idx * 0.7) % 5.5) + 's';
+  eye.innerHTML = `<div class="slit-pupil"></div>`;
+  eyesLayer.appendChild(eye);
 });
 
 window.addEventListener('mousemove', (e) => {
-  document.querySelectorAll('.eye').forEach((eye) => {
+  document.querySelectorAll('.single-eye').forEach((eye) => {
     const rect = eye.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
-    const dist = Math.min(3.5, Math.hypot(e.clientX - cx, e.clientY - cy) / 40);
-    const px = Math.cos(angle) * dist;
-    const py = Math.sin(angle) * dist;
-    eye.querySelector('.pupil').style.transform = `translate(${px}px, ${py}px)`;
+    const distX = Math.min(9, Math.hypot(e.clientX - cx, e.clientY - cy) / 30);
+    const distY = Math.min(2.5, Math.hypot(e.clientX - cx, e.clientY - cy) / 50);
+    const px = Math.cos(angle) * distX;
+    const py = Math.sin(angle) * distY;
+    eye.querySelector('.slit-pupil').style.transform = `translate(${px}px, ${py}px)`;
   });
 });
 
