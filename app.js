@@ -174,7 +174,8 @@ if (eyesLayer) {
 const aiInput = document.getElementById('ai-input');
 const aiSend = document.getElementById('ai-send');
 const aiAnswerBox = document.getElementById('ai-answer-box');
-const WORKER_URL = 'https://workers.dev';
+const WORKER_URL = 'https://devourx.' + 'shafilio123.workers.dev';
+
 
 if (aiInput && aiSend && aiAnswerBox) {
   async function runAsk(customQ) {
