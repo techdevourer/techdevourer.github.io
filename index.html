@@ -21,7 +21,48 @@
       background-image: linear-gradient(rgba(239,35,60,0.04) 1px, transparent 1px),
                         linear-gradient(90deg, rgba(239,35,60,0.04) 1px, transparent 1px);
       background-size: 36px 36px;
+      overflow-x: hidden;
     }
+
+    /* Background Cursor-Tracking Eyes */
+    #bg-eyes {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .eye-pair {
+      position: absolute;
+      display: flex;
+      gap: 7px;
+      opacity: 0.55;
+    }
+    .eye {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0d1018;
+      border: 1.5px solid var(--eye-color);
+      box-shadow: 0 0 10px var(--eye-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: eyeBlink 5s infinite;
+    }
+    .pupil {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--eye-color);
+      box-shadow: 0 0 6px var(--eye-color);
+      transition: transform 0.06s ease-out;
+    }
+    @keyframes eyeBlink {
+      0%, 95%, 100% { transform: scaleY(1); }
+      97.5% { transform: scaleY(0.1); }
+    }
+
     header {
       position: sticky; top: 0; z-index: 20;
       padding: 14px 28px;
@@ -63,13 +104,14 @@
     main { max-width: 720px; margin: 0 auto; padding: 36px 20px; }
 
     .project-block {
-      background: rgba(16, 18, 26, 0.75);
+      background: rgba(16, 18, 26, 0.85);
       border: 1px solid var(--border);
       border-top: 3px solid var(--crimson);
       border-radius: 10px;
       padding: 24px;
       margin-bottom: 42px;
       text-align: center;
+      backdrop-filter: blur(6px);
     }
     .project-title { margin: 0 0 16px; font-size: 22px; font-weight: 700; color: #fff; text-align: left; }
 
@@ -121,6 +163,8 @@
   </style>
 </head>
 <body>
+  <div id="bg-eyes"></div>
+
   <header>
     <a href="#" class="brand">
       <img src="./logo.jpg" alt="Tech Devourer">
@@ -143,6 +187,6 @@
 
   <main id="projects-container"></main>
 
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

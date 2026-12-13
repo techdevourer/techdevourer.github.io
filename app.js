@@ -86,11 +86,48 @@ projects.forEach((proj) => {
   updateBlockSlide();
 });
 
+// Spawn Small Colorful Cursor-Tracking Eyes in Background
+const eyesLayer = document.getElementById('bg-eyes');
+const eyeColors = ['#ef233c', '#00f5d4', '#a855f7', '#3b82f6', '#10b981', '#f59e0b'];
+const eyeSpots = [, [88, 18], [8, 36], [91, 40], [3, 60], [87, 63], [10, 82], [90, 85],
+, [78, 28], [18, 52], [80, 55], [22, 75], [76, 78]
+];
+
+eyeSpots.forEach(([xPct, yPct], idx) => {
+  const color = eyeColors[idx % eyeColors.length];
+  const pair = document.createElement('div');
+  pair.className = 'eye-pair';
+  pair.style.left = xPct + '%';
+  pair.style.top = yPct + '%';
+  pair.style.setProperty('--eye-color', color);
+  const delay = (idx * 0.7) % 5;
+  pair.innerHTML = `
+    <div class="eye" style="animation-delay:${delay}s"><div class="pupil"></div></div>
+    <div class="eye" style="animation-delay:${delay}s"><div class="pupil"></div></div>
+  `;
+  eyesLayer.appendChild(pair);
+});
+
+window.addEventListener('mousemove', (e) => {
+  document.querySelectorAll('.eye').forEach((eye) => {
+    const rect = eye.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const dist = Math.min(3.5, Math.hypot(e.clientX - cx, e.clientY - cy) / 40);
+    const px = Math.cos(angle) * dist;
+    const py = Math.sin(angle) * dist;
+    eye.querySelector('.pupil').style.transform = `translate(${px}px, ${py}px)`;
+  });
+});
+
+// Load ESP Web Tools
 const s = document.createElement('script');
 s.type = 'module';
 s.src = 'https://unpkg.com' + '/esp-web-tools@10/dist/web/install-button.js?module';
 document.head.appendChild(s);
 
+// Live USB Status Indicator
 const liveText = document.getElementById('live-text');
 const dot = document.getElementById('dot');
 
