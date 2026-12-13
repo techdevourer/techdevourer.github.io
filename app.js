@@ -127,24 +127,31 @@ if (portalsLayer) {
   spawnPortal();
 }
 
-// Fierce Angled Demon Slit Eyes in Background
+// Sparse Multi-Size Crescent Demon Eyes in Background
 const eyesLayer = document.getElementById('bg-eyes');
-const eyeColors = ['#ff2a00', '#ef233c', '#ff6b00', '#d90429', '#ff9e00', '#ff003c'];
-const eyeSpots = [, [88, 18], [7, 36], [91, 40], [4, 60], [87, 63], [9, 82], [90, 85],
-, [78, 28], [17, 52], [80, 55], [20, 75], [76, 78]
+const eyeSpots = [
+  [8, 22, 1.15, -6],
+  [90, 20, 1.2, 7],
+  [18, 38, 0.55, 4],
+  [82, 42, 0.6, -5],
+  [6, 56, 1.25, -8],
+  [91, 60, 1.1, 6],
+  [16, 74, 0.65, -4],
+  [80, 76, 0.55, 5],
+  [9, 88, 1.0, 5],
+  [89, 89, 1.15, -7]
 ];
 
 if (eyesLayer) {
-  eyeSpots.forEach(([xPct, yPct], idx) => {
-    const color = eyeColors[idx % eyeColors.length];
-    const tilt = (idx % 2 === 0) ? -14 : 14;
+  eyeSpots.forEach(([xPct, yPct, scale, tilt], idx) => {
     const wrap = document.createElement('div');
     wrap.className = 'eye-wrap';
     wrap.style.left = xPct + '%';
     wrap.style.top = yPct + '%';
-    wrap.style.setProperty('--eye-color', color);
+    wrap.style.setProperty('--scale', scale);
     wrap.style.setProperty('--tilt', tilt + 'deg');
-    wrap.style.animationDelay = ((idx * 0.8) % 6) + 's';
+    wrap.style.setProperty('--alpha', scale > 0.8 ? '0.9' : '0.65');
+    wrap.style.animationDelay = ((idx * 0.9) % 6) + 's';
     wrap.innerHTML = `<div class="demon-eye"><div class="slit-pupil"></div></div>`;
     eyesLayer.appendChild(wrap);
   });
@@ -155,12 +162,11 @@ if (eyesLayer) {
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
-      const dist = Math.min(8, Math.hypot(e.clientX - cx, e.clientY - cy) / 35);
-      const dx = Math.cos(angle) * dist;
-      const dy = Math.sin(angle) * (dist * 0.45);
-      const lx = (dx + dy) * 0.707;
-      const ly = (dy - dx) * 0.707;
-      wrap.querySelector('.slit-pupil').style.transform = `translate(${lx}px, ${ly}px) rotate(-45deg)`;
+      const maxMove = rect.width * 0.24;
+      const dist = Math.min(maxMove, Math.hypot(e.clientX - cx, e.clientY - cy) / 35);
+      const px = Math.cos(angle) * dist;
+      const py = Math.sin(angle) * (dist * 0.25);
+      wrap.querySelector('.slit-pupil').style.transform = `translate(${px}px, ${py}px)`;
     });
   });
 }
