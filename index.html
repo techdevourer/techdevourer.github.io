@@ -81,6 +81,43 @@
       96% { transform: rotate(var(--tilt, 0deg)) scaleY(0.06); }
     }
 
+    /* DEVOURX Main Ask Bar */
+    .ai-ask-panel {
+      background: rgba(16, 18, 26, 0.92);
+      border: 1px solid rgba(239, 35, 60, 0.45);
+      border-left: 3px solid var(--crimson);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+    }
+    .ai-bar-row { display: flex; gap: 10px; }
+    #ai-input {
+      flex: 1; padding: 11px 15px; border-radius: 7px;
+      background: #090b10; border: 1px solid var(--border);
+      color: #fff; font-size: 14px; outline: none; transition: 0.2s;
+    }
+    #ai-input:focus { border-color: var(--crimson); box-shadow: 0 0 12px rgba(239, 35, 60, 0.35); }
+    #ai-send {
+      padding: 0 20px; border-radius: 7px; background: var(--crimson);
+      border: none; color: #fff; font-weight: 700; font-size: 13.5px;
+      cursor: pointer; transition: 0.2s;
+    }
+    #ai-send:hover { background: #d90429; }
+    .ai-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+    .ai-chip {
+      font-size: 12px; padding: 5px 11px; border-radius: 99px;
+      background: #141722; color: #cbd5e1; border: 1px solid var(--border);
+      cursor: pointer; transition: 0.2s;
+    }
+    .ai-chip:hover { border-color: var(--crimson); color: #fff; }
+    #ai-answer-box {
+      display: none; margin-top: 14px; padding: 14px 16px;
+      background: #090b10; border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson); border-radius: 7px;
+      font-size: 13.5px; color: #e2e8f0; line-height: 1.6;
+    }
     header {
       position: sticky; top: 0; z-index: 20; padding: 12px 24px;
       background: linear-gradient(90deg, #090b10, #1f070f, #090b10);
@@ -225,9 +262,23 @@
   </header>
 
   <main id="projects-container">
+    <section class="ai-ask-panel">
+      <div class="ai-bar-row">
+        <input type="text" id="ai-input" placeholder="Ask DEVOURX anything about hardware, ESP32, or general topics...">
+        <button id="ai-send">Ask DEVOURX</button>
+      </div>
+      <div class="ai-chips">
+        <button class="ai-chip" data-q="How Dark Fan Ultra works">How Ultra Works</button>
+        <button class="ai-chip" data-q="How to make Dark Fan Ultra">Make Ultra (Parts & Pins)</button>
+        <button class="ai-chip" data-q="How Dark Fan Pro works">How Pro Works</button>
+        <button class="ai-chip" data-q="How to flash">How to Flash</button>
+      </div>
+      <div id="ai-answer-box"></div>
+    </section>
+
     <div id="no-results" class="no-results">No matching ESP32 projects found.</div>
   </main>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=11"></script>
 </body>
 </html>

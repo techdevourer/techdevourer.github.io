@@ -171,6 +171,42 @@ if (eyesLayer) {
   });
 }
 
+// DEVOURX AI Ask Bar (Connected to Cloudflare Worker)
+const aiInput = document.getElementById('ai-input');
+const aiSend = document.getElementById('ai-send');
+const aiAnswerBox = document.getElementById('ai-answer-box');
+const WORKER_URL = 'https://workers.dev';
+
+if (aiInput && aiSend && aiAnswerBox) {
+  async function runAsk(customQ) {
+    const query = (customQ || aiInput.value).trim();
+    if (!query) return;
+    if (customQ) aiInput.value = customQ;
+    aiAnswerBox.style.display = 'block';
+    aiAnswerBox.innerHTML = 'DEVOURX is thinking...';
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: query })
+      });
+      const data = await res.json();
+      aiAnswerBox.innerHTML = data.reply.replace(/\n/g, '<br>');
+    } catch (err) {
+      aiAnswerBox.innerHTML = 'DEVOURX connection error. Please try again.';
+    }
+  }
+
+  aiSend.onclick = () => runAsk();
+  aiInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') runAsk();
+  });
+  document.querySelectorAll('.ai-chip').forEach((chip) => {
+    chip.onclick = () => runAsk(chip.getAttribute('data-q'));
+  });
+}
+
 // Load ESP Web Tools
 const s = document.createElement('script');
 s.type = 'module';
