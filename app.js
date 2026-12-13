@@ -25,6 +25,7 @@ const projects = [
 ];
 
 const container = document.getElementById('projects-container');
+const noResults = document.getElementById('no-results');
 
 projects.forEach((proj) => {
   let slideIdx = 0;
@@ -53,7 +54,11 @@ projects.forEach((proj) => {
     </div>
   `;
 
-  container.appendChild(block);
+  if (noResults) {
+    container.insertBefore(block, noResults);
+  } else {
+    container.appendChild(block);
+  }
 
   const imgEl = block.querySelector('.carousel img');
   const dlEl = block.querySelector('.btn-dl');
@@ -86,7 +91,21 @@ projects.forEach((proj) => {
   updateBlockSlide();
 });
 
-// Spawn Detailed Fiery Dragon Slit Eyes in Background
+// Live Project Search Bar
+const searchInput = document.getElementById('project-search');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    let visible = 0;
+    document.querySelectorAll('.project-block').forEach((card) => {
+      const match = card.textContent.toLowerCase().includes(q);
+      card.style.display = match ? 'block' : 'none';
+      if (match) visible++;
+    });
+    if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+  });
+}
+
 // Random Swirling Portals in Background
 const portalsLayer = document.getElementById('bg-portals');
 if (portalsLayer) {
