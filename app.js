@@ -87,39 +87,64 @@ projects.forEach((proj) => {
 });
 
 // Spawn Detailed Fiery Dragon Slit Eyes in Background
+// Random Swirling Portals in Background
+const portalsLayer = document.getElementById('bg-portals');
+if (portalsLayer) {
+  function spawnPortal() {
+    const p = document.createElement('div');
+    p.className = 'portal';
+    const onLeft = Math.random() < 0.5;
+    const x = onLeft ? (Math.random() * 20 + 4) : (Math.random() * 20 + 76);
+    const y = Math.random() * 78 + 14;
+    const size = Math.random() * 70 + 110;
+    p.style.left = x + '%';
+    p.style.top = y + '%';
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    portalsLayer.appendChild(p);
+    setTimeout(() => p.remove(), 6600);
+  }
+  setInterval(spawnPortal, 2500);
+  spawnPortal();
+}
+
+// Fierce Angled Demon Slit Eyes in Background
 const eyesLayer = document.getElementById('bg-eyes');
-const eyeColors = ['#ff5400', '#ef233c', '#ff9e00', '#ff2a4b', '#d90429', '#ff7b00'];
+const eyeColors = ['#ff2a00', '#ef233c', '#ff6b00', '#d90429', '#ff9e00', '#ff003c'];
 const eyeSpots = [, [88, 18], [7, 36], [91, 40], [4, 60], [87, 63], [9, 82], [90, 85],
 , [78, 28], [17, 52], [80, 55], [20, 75], [76, 78]
 ];
 
-eyeSpots.forEach(([xPct, yPct], idx) => {
-  const color = eyeColors[idx % eyeColors.length];
-  const wrap = document.createElement('div');
-  wrap.className = 'eye-wrap';
-  wrap.style.left = xPct + '%';
-  wrap.style.top = yPct + '%';
-  wrap.style.setProperty('--eye-color', color);
-  wrap.style.animationDelay = ((idx * 0.8) % 6) + 's';
-  wrap.innerHTML = `<div class="dragon-eye"><div class="slit-pupil"></div></div>`;
-  eyesLayer.appendChild(wrap);
-});
-
-window.addEventListener('mousemove', (e) => {
-  document.querySelectorAll('.eye-wrap').forEach((wrap) => {
-    const rect = wrap.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
-    const dist = Math.min(8, Math.hypot(e.clientX - cx, e.clientY - cy) / 35);
-    const screenDx = Math.cos(angle) * dist;
-    const screenDy = Math.sin(angle) * (dist * 0.45);
-    // Rotate displacement by -45deg to align with the rotated almond eye container
-    const localX = (screenDx + screenDy) * 0.707;
-    const localY = (screenDy - screenDx) * 0.707;
-    wrap.querySelector('.slit-pupil').style.transform = `translate(${localX}px, ${localY}px) rotate(-45deg)`;
+if (eyesLayer) {
+  eyeSpots.forEach(([xPct, yPct], idx) => {
+    const color = eyeColors[idx % eyeColors.length];
+    const tilt = (idx % 2 === 0) ? -14 : 14;
+    const wrap = document.createElement('div');
+    wrap.className = 'eye-wrap';
+    wrap.style.left = xPct + '%';
+    wrap.style.top = yPct + '%';
+    wrap.style.setProperty('--eye-color', color);
+    wrap.style.setProperty('--tilt', tilt + 'deg');
+    wrap.style.animationDelay = ((idx * 0.8) % 6) + 's';
+    wrap.innerHTML = `<div class="demon-eye"><div class="slit-pupil"></div></div>`;
+    eyesLayer.appendChild(wrap);
   });
-});
+
+  window.addEventListener('mousemove', (e) => {
+    document.querySelectorAll('.eye-wrap').forEach((wrap) => {
+      const rect = wrap.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+      const dist = Math.min(8, Math.hypot(e.clientX - cx, e.clientY - cy) / 35);
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * (dist * 0.45);
+      const lx = (dx + dy) * 0.707;
+      const ly = (dy - dx) * 0.707;
+      wrap.querySelector('.slit-pupil').style.transform = `translate(${lx}px, ${ly}px) rotate(-45deg)`;
+    });
+  });
+}
 
 // Load ESP Web Tools
 const s = document.createElement('script');
