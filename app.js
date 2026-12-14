@@ -233,7 +233,7 @@ if (aiInput && aiSend && aiChatBox && aiMessages) {
 // Load ESP Web Tools
 const s = document.createElement('script');
 s.type = 'module';
-s.src = 'https://unpkg.com' + '/esp-web-tools@10/dist/web/install-button.js?module';
+s.src = ['https://unpkg.com', '/esp-web-tools@10/dist/web/install-button.js?module'].join('');
 document.head.appendChild(s);
 
 // Live USB Status Indicator
