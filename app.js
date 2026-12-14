@@ -170,31 +170,47 @@ if (eyesLayer) {
   });
 }
 
-// DEVOURX AI Ask Bar (Connected to Cloudflare Worker)
+// DEVOURX Interactive AI Chat (Connected to Cloudflare Worker)
 const aiInput = document.getElementById('ai-input');
 const aiSend = document.getElementById('ai-send');
-const aiAnswerBox = document.getElementById('ai-answer-box');
-const WORKER_URL = 'https://devourx.' + 'shafilio123.workers.dev';
+const aiChatBox = document.getElementById('ai-chat-box');
+const aiMessages = document.getElementById('ai-messages');
+const aiClear = document.getElementById('ai-clear');
+const WORKER_URL = ['https://devourx.', 'shafilio123.workers.dev'].join('');
 
+let chatHistory = [];
 
-if (aiInput && aiSend && aiAnswerBox) {
+if (aiInput && aiSend && aiChatBox && aiMessages) {
+  function appendBubble(text, role) {
+    aiChatBox.style.display = 'block';
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + role;
+    div.innerHTML = text.replace(/\n/g, '<br>');
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    return div;
+  }
+
   async function runAsk(customQ) {
     const query = (customQ || aiInput.value).trim();
     if (!query) return;
-    if (customQ) aiInput.value = customQ;
-    aiAnswerBox.style.display = 'block';
-    aiAnswerBox.innerHTML = 'DEVOURX is thinking...';
+    aiInput.value = '';
+    appendBubble(query, 'user');
+    chatHistory.push({ role: 'user', content: query });
+
+    const typingBubble = appendBubble('DEVOURX is thinking...', 'bot');
 
     try {
       const res = await fetch(WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: query })
+        body: JSON.stringify({ question: query, history: chatHistory.slice(-6) })
       });
       const data = await res.json();
-      aiAnswerBox.innerHTML = data.reply.replace(/\n/g, '<br>');
+      typingBubble.innerHTML = data.reply.replace(/\n/g, '<br>');
+      chatHistory.push({ role: 'assistant', content: data.reply });
     } catch (err) {
-      aiAnswerBox.innerHTML = 'DEVOURX connection error. Please try again.';
+      typingBubble.innerHTML = 'DEVOURX connection error. Please try again.';
     }
   }
 
@@ -205,6 +221,13 @@ if (aiInput && aiSend && aiAnswerBox) {
   document.querySelectorAll('.ai-chip').forEach((chip) => {
     chip.onclick = () => runAsk(chip.getAttribute('data-q'));
   });
+  if (aiClear) {
+    aiClear.onclick = () => {
+      chatHistory = [];
+      aiMessages.innerHTML = '';
+      aiChatBox.style.display = 'none';
+    };
+  }
 }
 
 // Load ESP Web Tools
