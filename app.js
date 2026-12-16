@@ -1,5 +1,17 @@
 const projects = [
   {
+    title: 'Dark Fan Ultra V1 — ESP32-S3 Dual PWM & RPM Controller (Normal & Inverted)',
+    images: ['./circuit7.png'],
+    manifest: './manifest-darkfanultrav1.json',
+    note: 'Only ESP32-S3 supported',
+    steps: [
+      'Connect your ESP32-S3 N16R8 board via data USB cable and click Connect to flash firmware directly.',
+      'Wiring & System Overview: Dual-channel 25 kHz fan controller supporting both non-inverted and inverted 4-pin PWM fans with on-the-fly polarity switching. Displays live telemetry on a 1.3" SH1106 I2C OLED (SDA: GPIO 17, SCL: GPIO 18) paired with an onboard NeoPixel (GPIO 48), a DS18B20 temperature probe (GPIO 11 with a 10kΩ pull-up resistor to 3.3V), and a passive piezo buzzer (GPIO 10) for stall and over-temperature alerts.',
+      'Controls & Fans: Two B50K rotary potentiometers (GPIO 1 and GPIO 2) for independent manual speed adjustment, plus six tactile push buttons wired to GND: MANUAL (GPIO 12), AUTO (GPIO 13), TEMP LOCK (GPIO 14), DOWN -0.5°C (GPIO 42), UP +0.5°C (GPIO 21), and PWM POLARITY [N/I] (GPIO 15). Dual 25 kHz PWM outputs (GPIO 4 and GPIO 5) and hardware PCNT tachometer inputs (GPIO 38 and GPIO 47, each with a 20kΩ pull-up resistor—or two 10kΩ resistors in series—to 3.3V).',
+      'Hardware Required: ESP32-S3 N16R8 board (with onboard NeoPixel), 1.3" SH1106 I2C OLED display, DS18B20 probe, passive piezo buzzer, two B50K potentiometers, six tactile push buttons, one 10kΩ resistor, two 20kΩ resistors (or four 10kΩ resistors in series pairs), a 5V step-down buck converter module, and a 12V DC power supply. Keep circuit away from high magnetic fields.'
+    ]
+  },
+  {
     title: 'Dark Fan Ultra — ESP32-S3 Dual PWM & RPM Controller',
     images: ['./circuit3.png', './circuit4.png', './circuit5.png'],
     manifest: './manifest-darkfanultra.json',
