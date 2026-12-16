@@ -129,6 +129,7 @@ if (searchInput) {
     if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
   });
 }
+
 // Random Swirling Portals in Background
 const portalsLayer = document.getElementById('bg-portals');
 if (portalsLayer) {
@@ -276,4 +277,3 @@ if ('serial' in navigator) {
 } else {
   liveText.textContent = 'USE CHROME OR EDGE';
 }
-
