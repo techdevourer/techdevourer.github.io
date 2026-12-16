@@ -1,0 +1,12 @@
+{
+  "name": "Dark Fan Pro V1",
+  "version": "1.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "DarkFanProV1.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

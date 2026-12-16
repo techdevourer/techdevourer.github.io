@@ -24,6 +24,18 @@ const projects = [
     ]
   },
   {
+    title: 'Dark Fan Pro V1 — Dual PWM Controller (Normal & Inverted)',
+    images: ['./circuit6.png'],
+    manifest: './manifest-darkfanprov1.json',
+    note: 'Only ESP32 supported',
+    steps: [
+      'Connect your ESP32 DevKit V1 board via data USB cable and click Connect to flash firmware directly.',
+      'Wiring & System Overview: Dual-channel 25 kHz PWM fan controller supporting both normal (non-inverted) and inverted 4-pin PWM fans with on-the-fly polarity switching saved to flash memory. Displays live temperatures, operating modes, and animated fan telemetry on a 0.96" SSD1306 I2C OLED (SDA: GPIO 21, SCL: GPIO 22), with a DS18B20 temperature probe on GPIO 4 (10kΩ pull-up resistor to 3.3V).',
+      'Controls & Fans: Two B50K rotary potentiometers on GPIO 34 and GPIO 35 for independent speed control and idle-floor calibration, plus four tactile buttons wired to GND: MODE / IDLE SAVE (GPIO 14), TEMP -1°C (GPIO 12), TEMP +1°C (GPIO 13), and PWM POLARITY [N/I] (GPIO 26). Dual 25 kHz PWM fan outputs on GPIO 25 and GPIO 27 (TACH Pin 3 unused/NC).',
+      'Hardware Required: ESP32 DevKit V1 board, 0.96" SSD1306 I2C OLED display, DS18B20 digital temperature probe, one 10kΩ pull-up resistor, two B50K rotary potentiometers, four tactile push buttons, 5V step-down buck converter module, and a 12V DC power supply. Keep circuit away from high electromagnetic fields.'
+    ]
+  },
+  {
     title: 'Dark Fan Pro — Dual PWM Controller',
     images: ['./circuit.png', './circuit2.png'],
     manifest: './manifest-darkfanpro.json',
