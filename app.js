@@ -277,3 +277,85 @@ if ('serial' in navigator) {
 } else {
   liveText.textContent = 'USE CHROME OR EDGE';
 }
+
+// Rainbow Wi-Fi Speed Test Modal Logic (with Live Header Badge)
+const wifiBtn = document.getElementById('wifi-test-btn');
+const wifiBackdrop = document.getElementById('wifi-modal-backdrop');
+const wifiClose = document.getElementById('wifi-close');
+const wifiRetest = document.getElementById('wifi-retest');
+const wifiPingEl = document.getElementById('wifi-ping');
+const wifiSpeedEl = document.getElementById('wifi-speed');
+const wifiBarEl = document.getElementById('wifi-bar-fill');
+const wifiStatusEl = document.getElementById('wifi-status');
+
+if (wifiBtn && wifiBackdrop) {
+  let testingWifi = false;
+
+  async function runWifiSpeedTest() {
+    if (testingWifi) return;
+    testingWifi = true;
+    wifiRetest.disabled = true;
+    wifiPingEl.textContent = '--';
+    wifiSpeedEl.textContent = '--';
+    wifiBarEl.style.width = '10%';
+    wifiStatusEl.textContent = 'Measuring ping latency...';
+    wifiBtn.textContent = '⚡ Testing...';
+
+    try {
+      // 1. Measure Ping (3 quick samples)
+      const pings = [];
+      for (let i = 0; i < 3; i++) {
+        const t0 = performance.now();
+        await fetch('https://speed.cloudflare.com/__down?bytes=0&r=' + Math.random(), { cache: 'no-store' });
+        pings.push(performance.now() - t0);
+      }
+      const bestPing = Math.round(Math.min(...pings));
+      wifiPingEl.textContent = bestPing;
+      wifiBarEl.style.width = '35%';
+
+      // 2. Measure Download Speed (2MB + 8MB progressive bursts)
+      wifiStatusEl.textContent = 'Testing download speed...';
+      const chunks = [2000000, 8000000];
+      let totalBytes = 0;
+      let totalSeconds = 0;
+      let latestMbps = '0.0';
+
+      for (let idx = 0; idx < chunks.length; idx++) {
+        const bytes = chunks[idx];
+        const tStart = performance.now();
+        const res = await fetch(`https://speed.cloudflare.com/__down?bytes=${bytes}&r=${Math.random()}`, { cache: 'no-store' });
+        const buf = await res.arrayBuffer();
+        const elapsedSec = (performance.now() - tStart) / 1000;
+
+        totalBytes += buf.byteLength;
+        totalSeconds += elapsedSec;
+        latestMbps = ((totalBytes * 8) / totalSeconds / 1e6).toFixed(1);
+
+        wifiSpeedEl.textContent = latestMbps;
+        wifiBtn.textContent = `⚡ ${latestMbps} Mbps`;
+        wifiBarEl.style.width = idx === 0 ? '70%' : '100%';
+      }
+
+      wifiBtn.textContent = `⚡ ${latestMbps} Mbps`;
+      wifiBtn.title = `Download: ${latestMbps} Mbps | Ping: ${bestPing} ms — Click to retest`;
+      wifiStatusEl.textContent = 'Speed test complete!';
+    } catch (err) {
+      wifiStatusEl.textContent = 'Test failed — check internet or ad-blocker.';
+      wifiBtn.textContent = '⚡ Retry Speed';
+      wifiBarEl.style.width = '0%';
+    } finally {
+      testingWifi = false;
+      wifiRetest.disabled = false;
+    }
+  }
+
+  wifiBtn.onclick = () => {
+    wifiBackdrop.style.display = 'flex';
+    runWifiSpeedTest();
+  };
+  wifiRetest.onclick = runWifiSpeedTest;
+  wifiClose.onclick = () => { wifiBackdrop.style.display = 'none'; };
+  wifiBackdrop.onclick = (e) => {
+    if (e.target === wifiBackdrop) wifiBackdrop.style.display = 'none';
+  };
+}
